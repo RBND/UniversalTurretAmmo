@@ -1,82 +1,75 @@
-# Universal Turret Ammo (v2.2.1)
+# Universal Turret Ammo
 
-**This mod allows your automated base defense turrets in 7 Days to Die to use additional compatible ammunition types instead of being restricted to base ammunition.**
+**Version 2.2.2** | 7 Days to Die v2.6 and v3.2 to v3.5
 
-Ammunition types **dynamically affect stats** (damage, penetration, armor piercing, range, and pellet count) on a **per-shot basis** as ammo is consumed.
+Lets your SMG, Shotgun, and M60 auto turrets load more kinds of ammo instead of only their base round. Every shot uses the stats of the round being fired (damage, armor piercing, penetration, range, and pellet count), so mixing stacks works the way you'd expect.
 
----
+## Downloads
 
-### Supported Turrets & Dynamic Ammunition Stats
+Get the latest files from [Releases](https://github.com/RBND/UniversalTurretAmmo/releases/latest) or [Nexus Mods](https://www.nexusmods.com/7daystodie/mods/8715).
 
-#### SMG Auto Turret
-| Ammo Type | Entity Damage | Block Damage | Target Armor | Penetration | Range / Notes |
+| File | Game version | Turrets |
+| :--- | :--- | :--- |
+| `UniversalTurretAmmo-v2.2.2.zip` | v3.2 to v3.5 | SMG, Shotgun, M60 |
+| `UniversalTurretAmmo-V2.6-v2.2.2.zip` | v2.6 | SMG, Shotgun (v2.6 has no M60 turret) |
+
+## Ammo Stats
+
+### SMG Auto Turret
+| Ammo | Entity Damage | Block Damage | Armor | Penetration | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **9mm Ball** | 32 | 6 | Standard | 0 | Standard 9mm round |
-| **9mm HP** | 35 | 7 | Standard | 0 | +Hollow point flesh damage |
-| **9mm AP** | 38 | 8 | -50% Armor | 0 | Armor piercing |
-| **.44 Magnum Ball** | 70 | 12 | Standard | 0 | Heavy magnum punch |
-| **.44 Magnum HP** | 77 | 13 | Standard | 0 | Heavy hollow point damage |
-| **.44 Magnum AP** | 84 | 14 | -50% Armor | 1 Zombie | Heavy armor piercing + penetration |
-| **Robotic Turret Ammo** | 11.8 | 1 | Standard | 0 | High-capacity backup ammo |
-| **Robotic Turret AP Ammo** | 14.1 | 1 | -50% Armor | 1 Zombie | High-capacity AP ammo |
+| **9mm Ball** | 32 | 6 | Standard | 0 | Standard round |
+| **9mm HP** | 35 | 7 | Standard | 0 | Extra flesh damage |
+| **9mm AP** | 38 | 8 | -50% | 0 | Armor piercing |
+| **.44 Magnum Ball** | 70 | 12 | Standard | 0 | Heavy hitter |
+| **.44 Magnum HP** | 77 | 13 | Standard | 0 | Heavy hollow point |
+| **.44 Magnum AP** | 84 | 14 | -50% | 1 zombie | Armor piercing, passes through |
+| **Robotic Turret Ammo** | 11.8 | 1 | Standard | 0 | Backup ammo |
+| **Robotic Turret AP Ammo** | 14.1 | 1 | -50% | 1 zombie | Backup AP ammo |
 
-#### Shotgun Auto Turret
-| Ammo Type | Entity Damage | Block Damage | Ray Count | Penetration | Range / Notes |
+### Shotgun Auto Turret
+| Ammo | Entity Damage | Block Damage | Pellets | Penetration | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Shotgun Shells** | ~10 / pellet | 5.4 | 8 pellets | 0 | Standard buckshot cone |
-| **Shotgun AP Slugs** | 175 | 80 | 1 heavy slug | 1 Zombie | 18m effective range |
-| **Shotgun Breaching Slugs**| 96 | 80 (+1000 doors) | 1 slug | 0 | Anti-door / heavy block damage |
-| **Robotic Turret Shells** | 2.1 / pellet | 0 | 8 pellets | 1 Zombie | 15m range, zombie penetration |
+| **Shotgun Shells** | ~10 per pellet | 5.4 | 8 | 0 | Standard buckshot |
+| **Shotgun AP Slugs** | 175 | 80 | 1 | 1 zombie | 18m effective range |
+| **Shotgun Breaching Slugs** | 96 | 80 (+1000 vs doors) | 1 | 0 | Door breaker |
+| **Robotic Turret Shells** | 2.1 per pellet | 0 | 8 | 1 zombie | 15m range |
 
-#### M60 Auto Turret
-| Ammo Type | Entity Damage | Block Damage | Target Armor | Penetration | Range / Notes |
+### M60 Auto Turret
+| Ammo | Entity Damage | Block Damage | Armor | Penetration | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **7.62mm Ball** | 47 | 8 | Standard | 0 | Standard battle rifle round |
-| **7.62mm HP** | 52 | 9 | Standard | 0 | Heavy hollow point damage |
-| **7.62mm AP** | 57 | 10 | -50% Armor | 1 Zombie | Armor piercing + penetration |
-| **Robotic Turret Ammo** | 11.8 | 1 | Standard | 0 | High-capacity backup ammo |
-| **Robotic Turret AP Ammo** | 14.1 | 1 | -50% Armor | 1 Zombie | High-capacity AP ammo |
+| **7.62mm Ball** | 47 | 8 | Standard | 0 | Standard round |
+| **7.62mm HP** | 52 | 9 | Standard | 0 | Heavy hollow point |
+| **7.62mm AP** | 57 | 10 | -50% | 1 zombie | Armor piercing, passes through |
+| **Robotic Turret Ammo** | 11.8 | 1 | Standard | 0 | Backup ammo |
+| **Robotic Turret AP Ammo** | 14.1 | 1 | -50% | 1 zombie | Backup AP ammo |
 
----
+## Mixing Ammo
 
-### How Dynamic Stat Switching Works
-When you load multiple ammo stacks into a turret (e.g. .44 Magnum in slot 1 and 9mm in slot 2):
-1. The turret feeds from left-to-right.
-2. While firing from slot 1, every shot uses the full damage, penetration, and armor-piercing stats of that specific ammunition.
-3. As soon as slot 1 empties, the turret immediately and seamlessly adapts to the stats of the ammunition in slot 2 without interruption.
+Turrets feed from left to right. If you load .44 Magnum in slot 1 and 9mm in slot 2, the turret fires .44 with full .44 stats until that stack runs out, then switches to 9mm stats without a pause.
 
----
+## Ballistics-Only Option
 
-### Optional Variants
-If you prefer not to allow Robotic Turret ammunition in powered base turrets, a **Ballistics-Only** configuration is provided in the `Optional_Variants/Ballistics-Only/` folder:
-- **Ballistics-Only**: Allows .44 Magnum in SMG turrets alongside 9mm, but excludes all Robotic Turret ammo from SMG, Shotgun, and M60 turrets.
+Don't want Robotic Turret ammo in your base turrets? Use the **Ballistics-Only** variant. It keeps .44 Magnum in the SMG turret but removes Robotic Turret ammo from all three turrets.
 
-To use an optional variant:
-1. Copy `blocks.xml` from `Optional_Variants/Ballistics-Only/Config/`.
-2. Replace `UniversalTurretAmmo/Config/blocks.xml` with it.
+- **Vortex**: Pick **Ballistics-Only** in the installer.
+- **Manual**: Copy `Optional_Variants/Ballistics-Only/Config/blocks.xml` over `UniversalTurretAmmo/Config/blocks.xml`.
 
----
+## Installation
 
-### Installation
+**Vortex (recommended)**
+1. Click **Mod Manager Download** on Nexus Mods, or drag the zip into Vortex.
+2. Choose **Standard** or **Ballistics-Only** when the installer asks.
+3. Deploy. To switch variants later, right-click the mod and choose **Reinstall**.
 
-#### Vortex Mod Manager (Recommended)
-1. Download `UniversalTurretAmmo.zip` (or use **Mod Manager Download** on Nexus Mods).
-2. Install in Vortex — a FOMOD installer prompt will let you choose between **Standard** and **Ballistics-Only**.
-3. Deploy mods in Vortex. You can right-click the mod and choose **Reinstall** anytime to switch variants.
+**Manual (single player)**
+1. Put the `UniversalTurretAmmo` folder in your game's `Mods` folder (create it if it doesn't exist):
+   `C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods`
+2. Launch the game.
 
-#### Single Player / Local Game (Manual)
-1. Download or clone this repository.
-2. Place the `UniversalTurretAmmo` folder into your game's **Mods** directory:
-   - Steam default path:  
-     `C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods`
-   - *(If the `Mods` folder does not exist, create it).*
-3. Launch the game and enjoy!
+**Dedicated server**
+1. Stop the server.
+2. Put the `UniversalTurretAmmo` folder in the server's `Mods` folder (for example `C:\7DaysToDieServer\Mods` or `/home/steam/7dtd/Mods`).
+3. Start the server.
 
-#### Dedicated Server
-1. Stop your server if it is running.
-2. Place the `UniversalTurretAmmo` folder into your server's **Mods** directory:
-   - Example (SteamCMD install):  
-     `C:\7DaysToDieServer\Mods`
-   - Linux default:  
-     `/home/steam/7dtd/Mods`
-3. Restart your server — the mod will load automatically.
+This mod is XML only, so it works with EasyAntiCheat on.
